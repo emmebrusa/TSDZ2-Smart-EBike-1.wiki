@@ -14,13 +14,14 @@ A few steps are required to set up the software on a Windows computer. But they 
 
 5. Start the Java GUI by double-click on _JavaConfigurator.jar_ in the extracted folder.
 
-6. adjust your personal settings in the GUI and click the _Compile & Flash_ button. You can simply click on the list items on the right to restore former settings.
+6. See the parameter configuration guide [manuals folder](https://github.com/emmebrusa/TSDZ2-Smart-EBike-1/tree/master/manuals).
+The red texts refer to the use of the configurator.
 
-7.
+7. adjust your personal settings in the GUI and click the _Compile & Flash_ button. You can simply click on the list items on the right to restore former settings.
 
 8. optional for brave people who want to add more features themselves: Download [Eclipse for C++](https://www.eclipse.org/downloads/packages) Developers and unzip it to the desired location. There is no installer here, just double-click on eclipse.exe and import the repo as new C project.
 
-For detailed information read the manuals in the [manuals folder](https://github.com/emmebrusa/TSDZ2-Smart-EBike-1/tree/master/manuals).
+For detailed information read the operation manuals in the [manuals folder](https://github.com/emmebrusa/TSDZ2-Smart-EBike-1/tree/master/manuals).
 
 Forum discussions:  
 [German](https://www.pedelecforum.de/forum/index.php?threads/software-f%C3%BCr-tsdz2-sfm-du-250-350-mittelmotor-umbausatz.50939/)  
