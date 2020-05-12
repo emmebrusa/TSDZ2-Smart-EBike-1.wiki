@@ -14,8 +14,8 @@ A few steps are required to set up the software on a Windows computer. But they 
 
 5. Start the Java GUI by double-click on _JavaConfigurator.jar_ in the extracted folder.
 
-6. See the parameter configuration guide [manuals folder](https://github.com/emmebrusa/TSDZ2-Smart-EBike-1/tree/master/manuals).
-The red texts refer to the use of the configurator.
+6. See the parameter configuration guide in the [manuals folder](https://github.com/emmebrusa/TSDZ2-Smart-EBike-1/tree/master/manuals).
+The red texts refer to the use of the GUI configurator.
 
 7. adjust your personal settings in the GUI and click the _Compile & Flash_ button. You can simply click on the list items on the right to restore former settings.
 
