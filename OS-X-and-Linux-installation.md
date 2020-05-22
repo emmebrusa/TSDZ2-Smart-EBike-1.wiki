@@ -53,8 +53,11 @@ The advantage of the configurator is that you can simply click on the list items
 For detailed information read the operation manuals in the [manuals folder](https://github.com/emmebrusa/TSDZ2-Smart-EBike-1/tree/master/manuals).
 
 Remark: In an earlier version, the so called Stancecoke wiki, we proposed to mimick the windows version so that the 
-_Compile & Flash_ button will work on Linux and OS/X. It required two additional shell files similar to the windows batch files and a patch to be applied to the java configurator. The advantage was very small in comparison to launching the configurator in the background, setting parameters, one click on _Compile & Flash_ button to create the config.h file and a single command 
-`cd src/controller && make -f Makefile_windows flash` . This the reason why we suppressed these files. 
+_Compile & Flash_ button will work on Linux and OS/X. It required two additional shell files similar to the windows batch files and a patch to be applied to the java configurator. The advantage was very small in comparison to launching the configurator in the background, setting parameters, one click on _Compile & Flash_ button to create the config.h file and two commands: 
+`$ java -jar JavaConfigurator.jar&` 
+`$ cd src/controller && make -f Makefile_windows flash`  
+This the reason why I suppressed these files. 
+
 A big improvement could be to rename Makefile the Makefile_windows and to uncomment the flash step. Also, on order to clean the directory, we must do `make -f Makefiles_linux clean`.
  
 Forum discussions:  
