@@ -19,7 +19,7 @@ but your already installed version might be too old (before Java8) to run the Ja
 3. The configurator should look like the scanned screens below. See the parameter configuration guide in the [manuals folder](https://github.com/emmebrusa/TSDZ2-Smart-EBike-1/tree/master/manuals).
 The red texts refer to the use of the GUI configurator.
 
-4. Adjust your personal settings in the GUI and click the _Compile & Flash_ button. You can simply click on the list items on the right to restore former settings. In fact a click on the  _Compile & Flash_ button will do three successive steps A, B and C but only the first step A will work on Unixes (Linux and OS/X) (because the configurator launches windows batch files):  
+4. Adjust your personal settings in the GUI and click the _Compile & Flash_ button. You can simply click on the list items on the right to restore former settings. In fact a click on the  _Compile & Flash_ button induces three successive steps A, B and C but only the first step A will (fortunately) work on Unixes (Linux and OS/X) because the configurator launches windows batch files and ends in errors. The click will:  
  -A- create the `config.h` file;   
  -B- compile the Open Sources version of the TSDZ2 motor (using the `config.h` file created);  
  -C- flash the new firmware to the controller of the motor. 
