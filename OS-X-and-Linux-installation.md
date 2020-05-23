@@ -4,13 +4,33 @@ A few steps are required to set up the software on a Unix computer with some dif
 
 1. Download and unzip the zip file download or, better, clone the [Github repository](https://github.com/emmebrusa/TSDZ2-Smart-EBike-1) by opening a terminal, moving to some chosen directory and use the git command. Please install git if not already install (with a standard or equivalent Linux command `yum install git` or OS/X command `brew install git`) then clone the mbrusa directory of GitHub: 
 `$ git clone https://github.com/emmebrusa/TSDZ2-Smart-EBike-1`  
-this will create a sub-directory TSDZ2-Smart-EBike-1 (add TSDZ2-mbrusa if instead of the default you want to give it the name TSDZ2-mbrusa). You can then do the classical commands
+this will create a sub-directory TSDZ2-Smart-EBike-1 (add TSDZ2-mbrusa if instead of the default you want to give it the name TSDZ2-mbrusa). You can then do the classical commands 
 `$ cd TSDZ2-Smart-EBike-1`  
 `$ git remote -v`  
 `$ git pull origin master`  
 to verify that the git sources haven't changed or be informed of the changes since you cloned the mbrusa GitHub.  
-Then you will find on this (main) directory the file JavaConfigurator.jar which can be launched with the command:  
-`$ java -jar JavaConfigurator.jar&`  
+The advantage of using git lies in the easy access to the archives:  
+`$ git config --global alias.hist "log --pretty=format:'%h %ad | %s%d [%an]' --graph --date=short"`  
+`$ git hist`  
+`* 5d84f76 2020-05-03 | added UI8_ADC_THROTTLE to viewable data [emmebrusa]`   
+`* fed1383 2020-05-02 | mb.20beta1.B [emmebrusa]`  
+`* 762181c 2020-05-02 | Update README.md [stancecoke]`  
+`* 6adbeed 2020-03-27 | Delete config.h [stancecoke]`  
+`* 14cb3ce 2020-03-27 | Delete TSDZ2_Configurator.java [stancecoke]`  
+`* 2d117d7 2020-03-27 | Delete TSDZ2_Configurator.form [stancecoke]`  
+`* 17a3649 2020-03-27 | netbeans project files added [stancecoke]`  
+`* 06b74d7 2020-03-25 | fixed typo [stancecoke]`  
+`* 9cc7dcd 2020-03-18 | bugfix for temperature sensor [stancecoke]`  
+`* 3f816db 2020-03-16 | Fix for assistance without pedaling [stancecoke]`  
+`* 2ada949 2020-03-12 | #include "advanced.h" added [stancecoke]`  
+`* 2e77e3d 2020-03-12 | Bugfix for overrun [stancecoke]`  
+And you can see that version 20beta1.B started on the 2nd of May 2020. And thus, if you want to reverse to the latest version 20beta1.A that Stancecoke maintained on GitHub before Mbrusa started using GitHub, you have to checkout version 17a3649:  
+`$ git checkout 17a3649`  
+and you can verify that changes after the 27 March disappeared. This Stancecoke's version is very useful for a standard installation because it has very few settings: 36V or 48V motor, VLCD6, VLCD5 or XH18 LCD display, max speed of 25km/h for an European pedelec instead of the default 45, battery capacity which for a so-called 10S4P battery should be 374W instead of 630 (for a 13S5P). _For standard cells of 3.6V and capacity of 2.6Ah, a so-called 10S4P battery has 10 cells in serial (36V) and the 4 sets in parallel offer a capacity of 10.4Ah (3.6Ah x 4) and a power of 10.Ah times 36V = 374W._  
+Then you _will find_ on this (main) directory the file JavaConfigurator.jar which could be launched with the command: `$ java -jar JavaConfigurator.jar` but if you want to test the latest version, you have to checkout the most recent version with the command:  
+`$ git checkout master`  
+and you are back to the current version `mb.20beta1.B`. Again, you can verify with git hist. Then launch the configurator with the command:  
+`$ java -jar JavaConfigurator.jar &`    
 If the configurator is launched correctly skip the next step which deals with an obsolete version of Java. The ampersand is used to launch the configurator in the background so that you can change to the directory where the sources are stored and compile and flash using the `make flash` command.
 
 2. The [Java Runtime Environment](https://www.java.com/en/download/manual.jsp) is usually installed on Linux and OS/X
@@ -19,19 +39,30 @@ but your already installed version might be too old (before Java8) to run the Ja
 3. The configurator should look like the scanned screens below. See the parameter configuration guide in the [manuals folder](https://github.com/emmebrusa/TSDZ2-Smart-EBike-1/tree/master/manuals).
 The red texts refer to the use of the GUI configurator.
 
-4. Adjust your personal settings in the GUI and click the _Compile & Flash_ button. You can simply click on the list items on the right to restore former settings. In fact a click on the  _Compile & Flash_ button induces three successive steps A, B and C but only the first step A will (fortunately) work on Unixes (Linux and OS/X) because the configurator launches windows batch files and ends in errors. The click will:  
- -A- create the `config.h` file;   
- -B- compile the Open Sources version of the TSDZ2 motor (using the `config.h` file created);  
- -C- flash the new firmware to the controller of the motor. 
+4. Adjust your personal settings in the GUI and click the _Compile & Flash_ button. You can simply click on the list items on the right to restore former settings. In fact a click on the  _Compile & Flash_ button is supposed to process three successive steps Configuration, Build and Flash but only the first step Configuration will work on Unixes (Linux and OS/X) because the configurator launches batch files using a Windows specific "cmd" order which ends in errors on Unixes:
+ java.io.IOException: Cannot run program "cmd": error=2, No such file or directory  
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1048)  
+	at java.lang.Runtime.exec(Runtime.java:620)  
+	at java.lang.Runtime.exec(Runtime.java:450)  
+	at java.lang.Runtime.exec(Runtime.java:347)  
+ The first step creates a configuration file `timestamp.ini` in the `./experimental settings/` subdirectory. Most important, it also creates the unique configuration file `config.h` in the `src/controller/` subdirectory (the advanced.h subdirectory of version 20beta1.A has been merged back to config.h in version 20beta1.B).  
+ The Build step is a command launched by the configurator to build the firmware using the file `config.h` file just created, it is analog (but not identical to `make` in the `src/controller` directory);  
+ The Flash step is also a command launched by the configurator, similar to `make flash`, to flash the new firmware to the controller of the motor.  
+  Both Build and Flash steps can be easily done on Linux and OS/X using command lines within the `src/controller/` subdirectory instead of _by_ the Java configurator.
 
-5. In order to pass step B, you need to install the GPL licensed [SDCC](https://sourceforge.net/projects/sdcc/files/latest/download) compiler either using homebrew on OS/X (brew install sdcc) or from the sources on Linux. SDCC (for Small Device C Compiler) is required to compile all ".c" files from the "src/controller" directory and to link the output ".rel" files into a "main.ihx" file. This is the unique file which will be flashed to the motor controller. No need to flash the LCD monitor firmwares (VLCD5, VLCD6, XH18) which are kept untouched (main difference with the Casainho version). You can pass step B manually using the windows makefile named Makefile_windows (the Makefile_Linux from Casainho uses other tools which are hard to find) by typing the commands: 
+5. In order to Build the firmware, you need to install the GPL licensed [SDCC](https://sourceforge.net/projects/sdcc/files/latest/download) compiler either using homebrew on OS/X (brew install sdcc) or from the sources on Linux. SDCC (for Small Device C Compiler) is required to compile all ".c" files from the "src/controller" directory and to link the output ".rel" files into a "main.ihx" file. The "main.ihx" is the unique file which will be flashed to the motor controller. No need to flash the LCD monitor firmwares (VLCD5, VLCD6, XH18) which are kept untouched (main difference with the Casainho version). Once SDCC is installed you can use the makefile named Makefile_windows (the Makefile_Linux from Casainho uses other tools which are hard to find) by typing the commands: 
 `$ cd src/controller`  
 `$ make -f Makefile_windows` 
-If everything works as expected you get the Intel Hexadecimal file `main.ihx` which has to be flashed in step C.
+`sdcc -c -I../common/STM8S_StdPeriph_Lib/inc -I../common -I. -I../ -mstm8 -Ddouble=float --std-c99 --nolospre  --out-fmt-ihx --debug  -o../common/STM8S_StdPeriph_Lib/src/stm8s_iwdg.c ../common/STM8S_StdPeriph_Lib/src/stm8s_iwdg.c`  
+`...`  
+`sdcc -c -I../common/STM8S_StdPeriph_Lib/inc -I../common -I. -I../ -mstm8 -Ddouble=float --std-c99 --nolospre  --out-fmt-ihx --debug  -olights.c lights.c
+sdcc -I../common/STM8S_StdPeriph_Lib/inc -I../common -I. -I../ -mstm8 -Ddouble=float --std-c99 --nolospre  --out-fmt-ihx --debug  main.c ../common/STM8S_StdPeriph_Lib/src/stm8s_iwdg.rel ../common/STM8S_StdPeriph_Lib/src/stm8s_itc.rel ../common/STM8S_StdPeriph_Lib/src/stm8s_clk.rel ../common/STM8S_StdPeriph_Lib/src/stm8s_gpio.rel ../common/STM8S_StdPeriph_Lib/src/stm8s_uart2.rel ../common/STM8S_StdPeriph_Lib/src/stm8s_tim1.rel ../common/STM8S_StdPeriph_Lib/src/stm8s_tim2.rel ../common/STM8S_StdPeriph_Lib/src/stm8s_tim3.rel ../common/STM8S_StdPeriph_Lib/src/stm8s_exti.rel ../common/STM8S_StdPeriph_Lib/src/stm8s_adc1.rel ../common/STM8S_StdPeriph_Lib/src/stm8s_flash.rel ../common/common.rel watchdog.rel torque_sensor.rel uart.rel pwm.rel motor.rel wheel_speed_sensor.rel brake.rel pas.rel adc.rel timers.rel ebike_app.rel eeprom.rel lights.rel`  
+
+If everything works as expected you get the Intel Hexadecimal file `main.ihx` which has to be flashed.
 
 6. Instead of [ST Visual Development](http://www.st.com/en/development-tools/stvd-stm8.html) which is available only on Windows, install [stm8flash](https://github.com/vdudouyt/stm8flash). It is currently not available on Homebrew but you can easily install it with the standard procedure (./configure && make && sudo make install).  
 
-7. Before sending your new firmware to the TSDZ2 controller, you might be interested in testing your STMLINK-V2 connection and wiring cable with your TSDZ2 motor.  The idea is to transfer the original firmware and save it on your hard disk. The battery should be disconnected. On a Terminal window, go to the src/controller directory and type the command:  
+7. Before sending your new firmware to the TSDZ2 controller, you might be interested in testing the STMLINK-V2 connection with your TSDZ2 motor.  For example, you can transfer the original firmware and save it on your hard disk.   In order to do this backup, the battery should be disconnected. On a Terminal window, go to the src/controller directory and type the command:  
 `$ stm8flash -c stlinkv2 -p stm8s105?6 -r TSDZ2_orig.bin` 
 It takes a few seconds to be downloaded from the controller to your hard disk. If it works fine, you can restore the original firmware with the command  
 `$ stm8flash -c stlinkv2 -p stm8s105?6 -w TSDZ2_orig.bin` (a simple `-w` instead of `-r`). 
