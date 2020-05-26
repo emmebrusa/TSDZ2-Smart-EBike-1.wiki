@@ -52,7 +52,7 @@ The red texts refer to the use of the GUI configurator.
 
 5. In order to Build the firmware, you need to install the GPL licensed [SDCC](https://sourceforge.net/projects/sdcc/files/latest/download) compiler either using homebrew on OS/X (brew install sdcc) or from the sources on Linux. SDCC (for Small Device C Compiler) is required to compile all ".c" files from the "src/controller" directory and to link the output ".rel" files into a "main.ihx" file. The "main.ihx" is the unique file which will be flashed to the motor controller. No need to flash the LCD monitor firmwares (VLCD5, VLCD6, XH18) which are kept untouched (main difference with the Casainho version). Once SDCC is installed you can use the makefile named Makefile_windows (the Makefile_Linux from Casainho uses other tools which are hard to find) by typing the commands: 
 `$ cd src/controller`  
-`$ make -f Makefile_windows` 
+`$ make -f Makefile_windows`  
 `sdcc -c -I../common/STM8S_StdPeriph_Lib/inc -I../common -I. -I../ -mstm8 -Ddouble=float --std-c99 --nolospre  --out-fmt-ihx --debug  -o../common/STM8S_StdPeriph_Lib/src/stm8s_iwdg.c ../common/STM8S_StdPeriph_Lib/src/stm8s_iwdg.c`  
 `...`  
 `sdcc -c -I../common/STM8S_StdPeriph_Lib/inc -I../common -I. -I../ -mstm8 -Ddouble=float --std-c99 --nolospre  --out-fmt-ihx --debug  -olights.c lights.c
