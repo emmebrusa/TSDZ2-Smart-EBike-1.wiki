@@ -68,7 +68,7 @@ It takes a few seconds to be downloaded from the controller to your hard disk. I
 `$ stm8flash -c stlinkv2 -p stm8s105?6 -w TSDZ2_orig.bin` (a simple `-w` instead of `-r`). 
 If you get an error like `too many tries`, try again.
 
-8. Once you know that the transfer between your computer and the motor controller is working, you can now pass the final step C. Just uncomment the flash step in the file Makefile_windows and type either:  
+8. Once you know that the transfer between your computer and the motor controller is working, you can now pass the flashing step. Just uncomment the flash step in the file Makefile_windows and type either:  
  `$ make flash`  
  or   
 `$ stm8flash -c stlinkv2 -p stm8s105?6 -w main.ihx` and it will flash the new `main.ihx`  
