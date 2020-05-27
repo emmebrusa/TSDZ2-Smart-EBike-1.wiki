@@ -6,7 +6,7 @@ A few steps are required to set up the software on a Unix computer with some dif
 If you know git or want to learn some git commands open a terminal, move to some chosen directory and read the followings.  
 Install git if not already installed (with a standard or equivalent Linux command `yum install git` or OS/X command `brew install git`) then clone the mbrusa directory of GitHub: 
 `$ git clone https://github.com/emmebrusa/TSDZ2-Smart-EBike-1`  
-this command will create a sub-directory TSDZ2-Smart-EBike-1 (add TSDZ2-mbrusa if instead of the default you want to give it the name TSDZ2-mbrusa). You can then do the classical commands 
+this command will create a sub-directory TSDZ2-Smart-EBike-1 (add TSDZ2-mbrusa if instead of the default you want to give it the name TSDZ2-mbrusa). You can then do the classical commands  
 `$ cd TSDZ2-Smart-EBike-1`  
 `$ git remote -v`  
 `$ git pull origin master`  
@@ -31,13 +31,13 @@ And you can see that version mb.20beta1.B started on the 2nd of May 2020. And th
 and you can verify that changes after the 27 March disappeared. This Stancecoke's version is very useful for a standard installation because it has very few settings: 36V or 48V motor, VLCD6, VLCD5 or XH18 LCD display, max speed of 25km/h for an European pedelec instead of the default 45, battery capacity which for a 10S4P battery should be 374Wh instead of 630. _For standard cells of 3.6V and capacity of 2.6Ah, a so-called 10S4P battery has 10 cells in serial (36V) and the 4 sets in parallel offer a capacity of 10.4Ah (2.6Ah x 4) and a total energy of 10.4Ah X 36V = 374Wh. 630Wh corresponds to a 10S5P with cells of 3.5Ah capacity._  
 Then you _will find_ on this (main) directory the file JavaConfigurator.jar which could be launched with the command: `$ java -jar JavaConfigurator.jar` but if you want to test the latest version, you have to checkout the most recent version with the command:  
 `$ git checkout master`  
-and you will be back to the current version `mb.20beta1.B`. If you can't go back, it means that you modified some files that are not committed yet. Thus, you can make a tag and branch to save your work:  
+and you will be back to the current version `mb.20beta1.B`. If you can't go back, it means that you modified some files that are not committed yet. Thus, you can make a tag and a branch to save your work:  
 `$ git tag mb.20beta1.A`  
 and commit your modified files before being allowed to revert.  
 Let us suppose that you configured (see section 2.) from a setting named `20200523-183120CEST.ini` a new `config.h` file and built (and flashed and tested successfully) a new firmware `main.ihx` that you want to keep in the `releases` subdirectory. You can do something similar to:  
 `$ mv src/controller/main.ihx releases/20.1/20200523-183120CEST.ihx`  
-`$ mv experimental\ settings/20200523-183120CEST.ini proven\ settings/my_Default_Settings.ini` 
-and you can move back to the original config.h file settings. Then a `git status` will warn you that only two files have created or modified and that you have to add them and commit. It also a good idea to create a branch:  
+`$ mv experimental\ settings/20200523-183120CEST.ini proven\ settings/my_Default_Settings.ini`  
+and you can move back to the original config.h file settings. Then a `git status` will warn you that only two files have been created or modified and that you have to add them and commit. It also a good idea to create a branch:  
 `$ git add proven\ settings/my_Default_Settings.ini`  
 `$ git add releases/20.1/20200523-183120CEST.ihx`  
 `$ git commit -m "mb.20beta1.A with personal settings"`  
@@ -46,7 +46,7 @@ Checkout to latest version with:
 `$ git checkout master`  
 Again, you can verify with `git hist`. You can revert to your created branch with `$ git checkout my-mb.20beta1.A`. As long as the mbrusa GitHub is maintained, you don't need to git clone again, but just update with `git pull origin master` or revert, even back to Casainho's releases!  
 
-2. Let us suppose that you are on a subdirectory which is the top directory of whatever version, unzipped from GitHub or checkout with git. Then try to launch the configurator with the command:  
+2. Let us suppose that you are on a subdirectory which is the top directory of whatever version, unzipped from GitHub or checked out with git. Then try to launch the configurator with the command:  
 `$ java -jar JavaConfigurator.jar &`    
 If the configurator is launched correctly skip the next step which deals with an obsolete version of Java. The ampersand is used to launch the configurator in the background so that you can change to the directory where the sources are stored and compile and flash using the `make -f Makefile_windows flash` command (after uncommenting the flash step in Makefile_windows).
 
