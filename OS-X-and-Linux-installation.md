@@ -87,9 +87,10 @@ If you get an error like `too many tries`, try again.
 
 9. Once you know that the transfer between your computer and the motor controller is working, you can now pass the flashing step. Just uncomment the flash step in the file Makefile_windows and type either:  
  `$ make flash`  
- or   
-`$ stm8flash -c stlinkv2 -p stm8s105?6 -w main.ihx` and it will flash the new `main.ihx`  
-`> Determine FLASH area` 
+ or  `$ make -f Makefile_windows flash` if you haven't rename it, or even the more explicit command:   
+`$ stm8flash -c stlinkv2 -p stm8s105?6 -w main.ihx`  
+they all will flash the new `main.ihx` with a screen output similar to:    
+`> Determine FLASH area`  
 `> Due to its file extension (or lack thereof), "main.ihx" is considered as INTEL HEX format!`   
 `> 29380 bytes at 0x8000... OK`   
 `> Bytes written: 29380`    
