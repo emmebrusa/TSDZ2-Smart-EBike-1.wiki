@@ -2,7 +2,8 @@ You have to buy a [STLink-V2](https://github.com/OpenSource-EBike-firmware/TSDZ2
 
 A few steps are required to set up the software on a Unix computer with some differences between OS/X and Linux. But they should also be feasible for inexperienced computer users :-).  
 
-1. If you don't want to use git, just download, unzip the zip file from [Github repository](https://github.com/emmebrusa/TSDZ2-Smart-EBike-1) and jump to section 2.  
+1. If you don't want to use git, just download, unzip the  latest zip file from [Github repository](https://github.com/emmebrusa/TSDZ2-Smart-EBike-1) and jump to section 2.  
+If you don't want to use the command line and revert to an earlier version from the GitHub, you have to click on the [Commits](https://github.com/emmebrusa/TSDZ2-Smart-EBike-1/commits/master) button, find the hash, for example latest Stancecoke's commit of version mb.20beta1.A is 17a3649, and click on [<> button](https://github.com/emmebrusa/TSDZ2-Smart-EBike-1/tree/17a3649) and from this web page you can download and unzip the tree at this date.  
 If you know git or want to learn some git commands open a terminal, move to some chosen directory and read the followings.  
 Install git if not already installed (with a standard or equivalent Linux command `yum install git` or OS/X command `brew install git`) then clone the mbrusa directory of GitHub: 
 `$ git clone https://github.com/emmebrusa/TSDZ2-Smart-EBike-1`  
