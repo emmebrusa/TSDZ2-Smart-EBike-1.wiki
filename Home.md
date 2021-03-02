@@ -30,6 +30,6 @@ Forum discussions:
 [Spanish](https://ashthinkings.blogspot.com/)
 
 
-![GUI Basic Settings](https://github.com/emmebrusa/TSDZ2-Smart-EBike-1/blob/master/tools/Java_Configurator_Source/layout/JavaConfigurator-1.jpg)
-![GUI Assistance Settings](https://github.com/emmebrusa/TSDZ2-Smart-EBike-1/blob/master/tools/Java_Configurator_Source/layout/JavaConfigurator-2.jpg)
-![GUI Advanced Settings](https://github.com/emmebrusa/TSDZ2-Smart-EBike-1/blob/master/tools/Java_Configurator_Source/layout/JavaConfigurator-3.jpg)
+![GUI Basic Settings](https://github.com/emmebrusa/TSDZ2-Smart-EBike-1/blob/master/manuals/img/Configurator-tab1.jpg)
+![GUI Assistance Settings](https://github.com/emmebrusa/TSDZ2-Smart-EBike-1/blob/master/manuals/img/Configurator-tab2.jpg)
+![GUI Advanced Settings](https://github.com/emmebrusa/TSDZ2-Smart-EBike-1/blob/master/manuals/img/Configurator-tab3.jpg)
