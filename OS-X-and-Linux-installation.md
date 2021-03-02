@@ -117,6 +117,6 @@ Forum discussions:
 [Italian: Forum Indipendente Biciclette Elettriche, Pieghevoli e Utility](http://www.jobike.it/forum/topic.asp?TOPIC_ID=76426)  
 [Spanish: NUEVO FIRMWARE PARA EL TSDZ2 Y PANTALLAS ORIGINALES, v0.20](https://ashthinkings.blogspot.com/)
 
-![GUI Basic Settings](https://github.com/emmebrusa/TSDZ2-Smart-EBike-1/blob/master/tools/Java_Configurator_Source/layout/JavaConfigurator-1.jpg)
-![GUI Assistance Settings](https://github.com/emmebrusa/TSDZ2-Smart-EBike-1/blob/master/tools/Java_Configurator_Source/layout/JavaConfigurator-2.jpg)
-![GUI Advanced Settings](https://github.com/emmebrusa/TSDZ2-Smart-EBike-1/blob/master/tools/Java_Configurator_Source/layout/JavaConfigurator-3.jpg)
+![GUI Basic Settings](https://github.com/emmebrusa/TSDZ2-Smart-EBike-1/blob/master/manuals/img/Configurator-tab1.jpg)
+![GUI Assistance Settings](https://github.com/emmebrusa/TSDZ2-Smart-EBike-1/blob/master/manuals/img/Configurator-tab2.jpg)
+![GUI Advanced Settings](https://github.com/emmebrusa/TSDZ2-Smart-EBike-1/blob/master/manuals/img/Configurator-tab3.jpg)
