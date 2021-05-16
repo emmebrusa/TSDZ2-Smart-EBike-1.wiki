@@ -8,7 +8,7 @@ A few steps are required to set up the software on a Windows computer. But they 
 
 2. download [SDCC](https://sourceforge.net/projects/sdcc/files/latest/download) and install either the "full version" or at least the version with the "include" and "stm8 libraries" (they are required to compile all ".c" files from the "src/controller" directory and to link the output ".rel" files into a "main.ihx" file).   Make sure, that the checkbox for setting the path is activated.  
 
-3. download and install [ST Visual Development](http://www.st.com/en/development-tools/stvd-stm8.html). Install it directly to C:\ , not to the default folder. The file _STVP_CmdLine.exe_ must be located in _C:\STMicroelectronics\st_toolset\stvp_.  Alternatively you can set the correct path in the file _TSDZ2-Smart-EBike/src/controller/flash.bat_
+3. download and install [ST Visual Development](http://www.st.com/en/development-tools/stvd-stm8.html). Install it directly to C:\ , not to the default folder. The file _STVP_CmdLine.exe_ must be located in _C:\STMicroelectronics\st_toolset\stvp_.  Alternatively you can set the correct path in the file _TSDZ2-Smart-EBike/src/controller/compile_and_flash.bat
 
 4. download or clone the [Github repository](https://github.com/emmebrusa/TSDZ2-Smart-EBike-1) and unpack in directly to C:\
 
