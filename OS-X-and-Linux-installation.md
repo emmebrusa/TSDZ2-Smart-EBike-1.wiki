@@ -84,15 +84,15 @@ If everything works as expected you get the Intel Hexadecimal file `main.ihx` wh
 7. Instead of [ST Visual Development](http://www.st.com/en/development-tools/stvd-stm8.html) which is available only on Windows, install [stm8flash](https://github.com/vdudouyt/stm8flash). It is currently not available on Homebrew but you can easily install it with the standard procedure (./configure && make && sudo make install).  
 
 8. Before sending your new firmware to the TSDZ2 controller, you might be interested in testing the STMLINK-V2 connection with your TSDZ2 motor. You only need 3 wires connected as on the photo <img width="1193" alt="Capture d’écran 2020-05-28 à 12 12 40" src="https://user-images.githubusercontent.com/60919728/83129501-34aa1600-a0dd-11ea-8bb4-c87b431c9697.png"> For example, you can transfer the original firmware and save it on your hard disk.   In order to do this backup, the battery should be disconnected. On a Terminal window, go to the src/controller directory and type the command:  
-`$ stm8flash -c stlinkv2 -p stm8s105?6 -r TSDZ2_orig.bin` 
+`$ stm8flash -c stlinkv2 -p "stm8s105?6" -r TSDZ2_orig.bin` 
 It takes a few seconds to be downloaded from the controller to your hard disk. If it works fine, you can restore the original firmware with the command  
-`$ stm8flash -c stlinkv2 -p stm8s105?6 -w TSDZ2_orig.bin` (a simple `-w` instead of `-r`). 
+`$ stm8flash -c stlinkv2 -p "stm8s105?6" -w TSDZ2_orig.bin` (a simple `-w` instead of `-r`). 
 If you get an error like `too many tries`, try again.
 
 9. Once you know that the transfer between your computer and the motor controller is working, you can now pass the flashing step. Just uncomment the flash step in the file Makefile_windows and type either:  
  `$ make flash`  
  or  `$ make -f Makefile_windows flash` if you haven't rename it, or even the more explicit command:   
-`$ stm8flash -c stlinkv2 -p stm8s105?6 -w main.ihx`  
+`$ stm8flash -c stlinkv2 -p "stm8s105?6" -w main.ihx`  
 they all will flash the new `main.ihx` with a screen output similar to:    
 `> Determine FLASH area`  
 `> Due to its file extension (or lack thereof), "main.ihx" is considered as INTEL HEX format!`   
