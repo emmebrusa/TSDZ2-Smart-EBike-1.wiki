@@ -1,6 +1,8 @@
 With newer versions of OSF there can be problems compiling with Linux. Fixed by user apolselli.
-[https://github.com/emmebrusa/TSDZ2-Smart-EBike-1/issues/11#issuecomment-888784751](https://github.com/emmebrusa/TSDZ2-Smart-EBike-1/issues/11#issuecomment-888784751)
-
+[Unable to compile last release (v20.1C.3 8a0872e) on OSX](https://github.com/emmebrusa/TSDZ2-Smart-EBike-1/issues/11#issuecomment-888784751)
+and improved by user IArchiil.
+[Compile and flash automatically from Linux and Mac OS](https://github.com/emmebrusa/TSDZ2-Smart-EBike-1/pull/44)
+**Attention release v20.1C.3 8a0872e has been rolled back, use v20.1C.2-update-2.**
 You have to buy a [STLink-V2](https://github.com/OpenSource-EBike-firmware/TSDZ2_wiki/wiki/Flash-the-firmware-on-TSDZ2) or clone, to flash the firmware to the motor. See the [main wiki page](https://github.com/OpenSource-EBike-firmware/TSDZ2_wiki/wiki/Flash-the-firmware-on-TSDZ2) on how to wire the STLink to the motor connector (the [photo](https://user-images.githubusercontent.com/60919728/83129501-34aa1600-a0dd-11ea-8bb4-c87b431c9697.png) below could help you). Keep the wires from the STLink V2 to the 6-pin male connector (speed sensor) as short as possible. If you need a longer distance from your computer to the bike, use an USB extension cable (it can be very very long).
 
 A few steps are required to set up the software on a Unix computer with some differences between OS/X and Linux. But they should also be feasible for inexperienced computer users :-).  
