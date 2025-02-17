@@ -10,7 +10,7 @@ A few steps are required to set up the software on a Windows computer. But they 
 
 3. download and install [ST Visual Development](http://www.st.com/en/development-tools/stvd-stm8.html). It is recommended to install it directly to C:\ but you can also let it use the default install path if that shows as C:\Program Files (x86). The file _STVP_CmdLine.exe_ must be located in one of these paths. Alternatively, you can add a different path in the file _TSDZ2-Smart-EBike/src/controller/flash.bat
 
-4. download or clone the [Github repository](https://github.com/emmebrusa/TSDZ2-Smart-EBike-1) and unpack in directly to C:\
+4. download or clone the [latest release](https://github.com/emmebrusa/TSDZ2-Smart-EBike-1/releases) and unpack in directly to C:\
 
 5. Start the Java GUI by double-click on _JavaConfigurator.jar_ in the extracted folder.
 
